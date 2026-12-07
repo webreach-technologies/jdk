@@ -271,6 +271,6 @@ const socialLinks = [
     });
   }
 
-  // Re-run on initial load and after every View Transition navigation
-  document.addEventListener('astro:page-load', initScrollTop);
+  // Run once on page load
+  initScrollTop();
 </script>

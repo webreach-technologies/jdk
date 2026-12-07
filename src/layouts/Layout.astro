@@ -8,7 +8,6 @@ import "../styles/global.css";
 import "../styles/datetime-picker.css";
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { ClientRouter } from 'astro:transitions';
 import HeroImage from '../assets/banners/hero.jpg';
 import Logo from '../assets/logo/logo.png';
 import { withBase } from '../utils/url';
@@ -109,8 +108,6 @@ const businessSchema = {
 
 		<!-- Structured Data -->
 		<script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
-
-		<ClientRouter />
 	</head>
 	<body>
 		<!-- Google Tag Manager (noscript) -->
@@ -148,13 +145,6 @@ const businessSchema = {
 					});
 				});
 			}
-
-			// Re-initialize after every View Transition navigation
-			document.addEventListener('astro:page-load', function() {
-				if (window.google && window.google.maps && window.google.maps.places) {
-					initPlacesAutocomplete();
-				}
-			});
 		</script>
 		<script is:inline async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCSfZbNztBBdV-KdtuM4RmMtjvIm4q9F4c&loading=async&libraries=places&callback=initPlacesAutocomplete"></script>
 	</body>

@@ -318,5 +318,5 @@ class MinimalDateTimePicker {
             });
         }
 
-        // Re-run on initial load and after every View Transition navigation
-        document.addEventListener('astro:page-load', initDateTimePickers);
+        // Run once on page load
+        initDateTimePickers();
